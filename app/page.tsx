@@ -224,6 +224,19 @@ export default function Home() {
 
   const confidence = result ? Math.round(result.confidence * 1000) / 10 : 0;
   const detectionCount = result?.boxes.length ?? 0;
+  const distinctLabels = Array.from(
+    new Set((result?.boxes ?? []).map((box) => box.label)),
+  );
+  // If boxes come back but none carry the target class, the endpoint is almost
+  // certainly serving a base model instead of the custom-trained one.
+  const wrongModelSuspected =
+    phase === "done" &&
+    result !== null &&
+    !result.matched &&
+    result.boxes.length > 0 &&
+    !distinctLabels.some(
+      (label) => label.toLowerCase() === result.target.toLowerCase(),
+    );
 
   return (
     <div className={styles.page}>
@@ -376,6 +389,13 @@ export default function Home() {
                       ? "A person was found, but not a confident match."
                       : "The model did not find a person in this photo."}
                 </p>
+                {wrongModelSuspected && (
+                  <p className={styles.resultWarning}>
+                    The endpoint returned {distinctLabels.join(", ")} — not “{result?.target}”.
+                    It is probably serving a base model instead of your trained model. Check the
+                    Ultralytics deployment and its class list.
+                  </p>
+                )}
                 <div className={styles.actions}>
                   <button type="button" className={styles.primaryButton} onClick={reset}>
                     Scan another photo
