@@ -4,7 +4,7 @@ export const runtime = "nodejs";
 // The Ultralytics endpoint scales to zero, so a cold start can take ~1 minute.
 export const maxDuration = 60;
 
-const MATCH_CONFIDENCE = 0.6;
+const MATCH_CONFIDENCE = Number(process.env.MATCH_CONFIDENCE ?? 0.6);
 const UPSTREAM_TIMEOUT_MS = 55_000;
 
 type RawBox = { x1?: number; y1?: number; x2?: number; y2?: number };
