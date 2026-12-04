@@ -20,11 +20,13 @@ Browser ──upload──▶ Next.js /api/predict (Vercel)
 ## Features
 
 - Drag-and-drop or file-picker upload
+- Webcam capture with **Capture & scan**
 - Images resized and re-encoded **in the browser** (≤1280 px, <4.5 MB) so they fit Vercel's request limit
 - Bounding boxes drawn over the uploaded photo
 - Clear verdict: **This is a match** / **Not a match** / **No person detected**, with a confidence meter
 - Friendly handling of cold starts, `401`, `429` and network failures
 - Generic UI: the target class name is configured with `TARGET_CLASS`, so the same app works for any model
+- About page explaining how detection, privacy, and the stack work
 
 ## Tech stack
 
@@ -41,8 +43,11 @@ Browser ──upload──▶ Next.js /api/predict (Vercel)
 ```
 identity-detector/
 ├── app/
-│   ├── page.tsx                 # upload UI, resize, box overlay, verdict
+│   ├── page.tsx                 # upload/webcam UI, resize, box overlay, verdict
 │   ├── page.module.css
+│   ├── about/
+│   │   ├── page.tsx             # about page (how it works, privacy, stack)
+│   │   └── about.module.css
 │   ├── layout.tsx
 │   ├── globals.css
 │   └── api/
