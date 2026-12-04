@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Identity Detector — Photo Verification",
+  title: "YBF Detector — Photo Verification",
   description:
     "Upload a photo and a custom-trained YOLO model checks whether it matches the registered person.",
 };

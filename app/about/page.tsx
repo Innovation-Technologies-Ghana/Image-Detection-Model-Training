@@ -3,9 +3,9 @@ import Link from "next/link";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
-  title: "About — Identity Detector",
+  title: "About — YBF Detector",
   description:
-    "How the Identity Detector works: a custom-trained YOLO model served through an Ultralytics endpoint and a Next.js app on Vercel.",
+    "How the YBF Detector works: a custom-trained YOLO model served through an Ultralytics endpoint and a Next.js app on Vercel.",
 };
 
 const STEPS = [
@@ -31,7 +31,7 @@ export default function AboutPage() {
       <main className={styles.main}>
         <nav className={styles.topBar} aria-label="Site">
           <Link href="/" className={styles.brand}>
-            Identity Detector
+            YBF Detector
           </Link>
           <Link href="/" className={styles.backLink}>
             ← Back to the detector

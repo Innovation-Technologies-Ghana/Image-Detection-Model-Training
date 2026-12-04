@@ -1,4 +1,4 @@
-# Identity Detector
+# YBF Detector
 
 A small Next.js web app for **photo verification**. Upload an image, and a custom-trained YOLO
 model checks whether it matches the registered person, returning a verdict and a confidence score.
@@ -41,7 +41,7 @@ Browser ──upload──▶ Next.js /api/predict (Vercel)
 ## Repository layout
 
 ```
-identity-detector/
+ybf-detector/
 ├── app/
 │   ├── page.tsx                 # upload/webcam UI, resize, box overlay, verdict
 │   ├── page.module.css
@@ -124,8 +124,8 @@ curl -X POST "$ULTRALYTICS_ENDPOINT/predict" \
 ```bash
 git init
 git add -A
-git commit -m "feat: identity detector with Ultralytics endpoint"
-gh repo create identity-detector --public --source=. --push
+git commit -m "feat: YBF detector with Ultralytics endpoint"
+gh repo create ybf-detector --public --source=. --push
 ```
 
 Confirm that `.env.local`, any dataset and any local weights are **not** in the commit.

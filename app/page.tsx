@@ -335,7 +335,7 @@ export default function Home() {
             </Link>
           </div>
           <h1 className={styles.title}>
-            Identity <span className={styles.accent}>Detector</span>
+            YBF <span className={styles.accent}>Detector</span>
           </h1>
           <p className={styles.lede}>
             Upload a photo or use your webcam. A custom-trained YOLO model will check whether it
